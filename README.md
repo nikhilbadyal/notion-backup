@@ -59,13 +59,24 @@ cp .env.example .env
 
 ### 3. Get Notion Credentials
 
-1. Login to [Notion](https://www.notion.so/login)
-2. Open the browser developer console (`F12` → Console)
-3. Paste the snippet from [docs/get-credentials-console-snippet.md](docs/get-credentials-console-snippet.md) and press Enter
-4. Copy the printed values into your `.env` file:
+You need three values: the space ID, the `token_v2` cookie and the `file_token` cookie. The console snippet finds the space ID. Notion marks both cookies **HttpOnly**, so the snippet can't read them, and you copy them from DevTools yourself.
+
+1. Log in to [Notion](https://www.notion.so/login) (or [app.notion.com](https://app.notion.com)) in Chrome or another Chromium-based browser.
+2. **Space ID:** open the developer console (`F12` → **Console**), paste the snippet from [docs/get-credentials-console-snippet.md](docs/get-credentials-console-snippet.md) and press Enter. It prints a table of your workspaces and an `.env` block with `NOTION_SPACE_ID` filled in, and copies that block to your clipboard.
+   - If you belong to more than one workspace, the snippet uses the first one. Check the table and change `NOTION_SPACE_ID` if you need a different workspace.
+3. **Cookies:** in DevTools, open the **Application** tab → **Storage** → **Cookies** → the Notion domain (`https://www.notion.so` or `https://www.notion.com`; the cookies may sit under either one).
+   - Type `token` in the filter box.
+   - Click `token_v2` and copy the whole value from the **Cookie Value** pane. Paste it in place of `PASTE_TOKEN_V2_HERE`. Keep it exactly as shown, including any `%3A`.
+   - Do the same for `file_token` and paste it in place of `PASTE_FILE_TOKEN_HERE`.
+   - Alternative: in the **Network** tab, click any request to Notion and copy the values from the `Cookie:` request header.
+4. Put the finished block in your `.env` file:
    - `spaceId` → `NOTION_SPACE_ID`
    - `token_v2` cookie → `NOTION_TOKEN_V2`
    - `file_token` cookie → `NOTION_FILE_TOKEN`
+
+> **`file_token` missing?** Notion sets it only after you load an uploaded file. Open a page with an image or attachment, let it load, then refresh the cookie list.
+
+> **Keep `token_v2` secret.** It gives full access to your Notion account, like a password. Keep `.env` out of git. Logging out of Notion cancels the token. If `python main.py test` starts failing with 401, copy a fresh `token_v2`.
 
 ### 4. Basic Configuration
 
