@@ -59,13 +59,13 @@ cp .env.example .env
 
 ### 3. Get Notion Credentials
 
-1. Login to [Notion](https://www.notion.so/login)
-2. Open the browser developer console (`F12` → Console)
-3. Paste the snippet from [docs/get-credentials-console-snippet.md](docs/get-credentials-console-snippet.md) and press Enter
-4. Copy the printed values into your `.env` file:
-   - `spaceId` → `NOTION_SPACE_ID`
-   - `token_v2` cookie → `NOTION_TOKEN_V2`
-   - `file_token` cookie → `NOTION_FILE_TOKEN`
+You need three values: `NOTION_SPACE_ID`, `NOTION_TOKEN_V2` and `NOTION_FILE_TOKEN`.
+
+1. Log in to [Notion](https://www.notion.so/login) and open the developer console (`F12` → **Console**).
+2. Paste the snippet from [docs/get-credentials-console-snippet.md](docs/get-credentials-console-snippet.md) and press Enter. It prints an `.env` block with your space ID filled in.
+3. Notion marks `token_v2` and `file_token` as **HttpOnly**, so the snippet can't read them and leaves `PASTE_..._HERE` placeholders instead. Copy both values from DevTools → **Application** → **Cookies** (full steps in the doc's [Troubleshooting](docs/get-credentials-console-snippet.md#troubleshooting) section).
+
+> **Keep `token_v2` secret.** It gives full access to your Notion account. Keep `.env` out of git.
 
 ### 4. Basic Configuration
 
